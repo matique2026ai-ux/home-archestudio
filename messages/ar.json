@@ -1,0 +1,90 @@
+{
+  "nav": {
+    "work": "أعمالنا",
+    "practice": "ممارساتنا",
+    "studio": "الاستوديو",
+    "innovation": "الابتكار",
+    "inquiry": "استفسار",
+    "office": "المكتب",
+    "services": "الخدمات",
+    "projects": "المشاريع",
+    "perspective": "منظور",
+    "contact": "تواصل"
+  },
+  "hero": {
+    "tagline": "تأسس عام 1994 | الجزائر — لندن — دبي",
+    "heading1": "رؤية عالمية.",
+    "heading2": "روح جزائرية.",
+    "personalizer": "مخصص المشاريع",
+    "personalizerDesc": "مطابقة المحفظة بالذكاء الاصطناعي بناءً على قطاعك وأهداف الاستدامة.",
+    "beginDiscovery": "ابدأ الاكتشاف ←",
+    "voiceHint": "تلميح صوتي",
+    "voiceExample": "\"أرني مشاريع ضيافة بمعيار الصفر إصدار في المناخات المتوسطية.\""
+  },
+  "sections": {
+    "portfolioTag": "01 // المحفظة",
+    "selectedWorks": "الأعمال المختارة",
+    "certifiedSustainable": "معتمد مستدام 2026",
+    "practiceTag": "02 // الممارسة",
+    "integratedExcellence": "التميز المتكامل",
+    "archDesign": "العمارة والتصميم",
+    "engTech": "الهندسة والتقنية",
+    "innovationTag": "03 // الابتكار",
+    "materialsRD": "بحث وتطوير المواد",
+    "materialsDesc": "يركز مختبرنا في الجزائر على تقاطع تقنيات البناء الأرضي التقليدية والتصنيع الإضافي الروبوتي.",
+    "exploreLab": "استكشف المختبر",
+    "inquiryTag": "04 // ابدأ",
+    "startDialogue": "ابدأ",
+    "dialogue": "حواراً",
+    "inquiryDesc": "أخبرنا عن رؤية مشروعك. سيرد فريقنا خلال 48 ساعة."
+  },
+  "services": {
+    "conceptualDesign": "التصميم المفاهيمي",
+    "highRise": "متخصص ناطحات السحاب",
+    "culturalCivic": "المشاريع الثقافية والمدنية",
+    "netZero": "استراتيجية الصفر الصافي",
+    "parametricModeling": "النمذجة البارامترية",
+    "mepLighting": "الأنظمة الميكانيكية والإضاءة",
+    "generativeAI": "التصميم بالذكاء الاصطناعي",
+    "bimVR": "محاكاة BIM والواقع الافتراضي"
+  },
+  "contact": {
+    "fullName": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "projectBrief": "موجز المشروع",
+    "submit": "ابدأ الحوار ←",
+    "sending": "جارٍ الإرسال...",
+    "success": "تم إرسال رسالتك بنجاح. سنتواصل معك خلال 48 ساعة.",
+    "error": "حدث خطأ ما. يرجى المحاولة مجدداً."
+  },
+  "footer": {
+    "london": "لندن",
+    "algiers": "الجزائر",
+    "doha": "الدوحة",
+    "oran": "وهران",
+    "londonAddr": "25 كاناري وارف، لندن E14",
+    "algiersAddr": "حيدرة، الجزائر 16035",
+    "dohaAddr": "الخليج الغربي، الدوحة، قطر",
+    "oranAddr": "لو بالمييه، وهران 31000",
+    "copyright": "© S—ARCH 2024",
+    "privacy": "الخصوصية",
+    "terms": "الشروط"
+  },
+  "admin": {
+    "dashboard": "لوحة التحكم",
+    "projects": "المشاريع",
+    "inquiries": "الاستفسارات",
+    "signOut": "تسجيل الخروج",
+    "signIn": "تسجيل الدخول",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "adminLogin": "دخول المسؤول",
+    "addProject": "إضافة مشروع",
+    "editProject": "تعديل مشروع",
+    "deleteProject": "حذف مشروع",
+    "status": "الحالة",
+    "new": "جديد",
+    "read": "مقروء",
+    "replied": "تم الرد"
+  }
+}

@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>S—ARCH Studio | Global Vision. Algerian Soul.</title>
+<meta name="description" content="S—ARCH Studio — Architecture firm with offices in Algiers, London, and Dubai."/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,ital,wght@6..96,0,300;6..96,0,400;6..96,1,300;6..96,1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0E0C0B;
+  --stone:#C8BFAF;
+  --bone:#E5E0D8;
+  --white:#FFFFFF;
+  --accent:#9B4722;
+  --text-dark:#2A2723;
+  --text-light:#E5E0D8;
+  --ease:cubic-bezier(0.23,1,0.32,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+/* html holds the dark bg so the fixed canvas can sit above it */
+html{
+  scroll-behavior:smooth;
+  background:var(--bg);
+}
+body{
+  /* transparent — dark colour comes from html, not body */
+  background:transparent;
+  color:var(--text-light);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── GLOBAL TYPES ── */
+.mono{
+  font-family:'JetBrains Mono',monospace;
+  text-transform:uppercase;font-size:10px;letter-spacing:.15em;
+}
+.serif{font-family:'Bodoni Moda',serif;font-weight:300;}
+
+/* ── THREE.JS CANVAS — FIXED, always behind opaque sheets ── */
+#hero-canvas{
+  position:fixed;top:0;left:0;
+  width:100%;height:100vh;
+  /* z-index 1 → above html background, below sheet content (z-index 2) */
+  z-index:1;
+  pointer-events:none;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;width:100%;
+  padding:40px;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  z-index:1000;pointer-events:none;
+  mix-blend-mode:normal;
+}
+nav *{pointer-events:auto;}
+.logo{
+  font-family:'Bodoni Moda',serif;font-size:22px;
+  letter-spacing:-.01em;text-decoration:none;color:var(--white);
+}
+.nav-links{display:flex;flex-direction:column;gap:14px;text-align:right;}
+.nav-links a{
+  color:rgba(200,191,175,.55);text-decoration:none;font-size:11px;
+  text-transform:uppercase;letter-spacing:.12em;
+  transition:color .4s var(--ease),padding-right .3s var(--ease);
+  font-family:'JetBrains Mono',monospace;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--white);padding-right:8px;}
+
+/* ── LANG ── */
+.lang-switch{
+  position:fixed;bottom:40px;left:40px;z-index:1000;
+  display:flex;gap:20px;
+}
+.lang-switch span{
+  cursor:pointer;opacity:.4;transition:.3s;
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  text-transform:uppercase;letter-spacing:.1em;
+}
+.lang-switch span.active{opacity:1;border-bottom:1px solid var(--accent);}
+
+/* ── VARIANT BADGE ── */
+.variant-badge{
+  position:fixed;bottom:32px;right:32px;z-index:1000;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(14,12,11,.88);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:6px;padding:7px 12px;backdrop-filter:blur(8px);
+}
+.vbt span{display:block;font-size:9px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+.vbt strong{font-size:13px;font-weight:500;color:var(--white);}
+
+/* ═══════════════════════════════════════
+   01 HERO
+═══════════════════════════════════════ */
+#hero{
+  height:100vh;display:flex;align-items:center;
+  padding:0 10vw;position:relative;
+  /* above canvas (z-index:1) */
+  z-index:2;
+}
+.hero-title{max-width:820px;}
+.hero-title h1{
+  font-family:'Bodoni Moda',serif;
+  /* match original exactly: clamp(3rem, 8vw, 6rem) */
+  font-size:clamp(3rem,8vw,6rem);
+  font-weight:300;line-height:.96;
+  margin-bottom:36px;color:var(--white);
+  opacity:0;transform:translateY(30px);
+}
+.hero-title h1 em{font-style:italic;}
+.hero-sub{display:flex;gap:44px;align-items:flex-start;}
+.hero-eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:24px;
+  opacity:0;transform:translateY(14px);
+}
+
+/* Project Personalizer card */
+.project-matcher{
+  background:var(--stone);color:var(--text-dark);
+  padding:30px;width:310px;flex-shrink:0;
+  box-shadow:20px 20px 60px rgba(0,0,0,.45);
+  animation:cardFloat 6s ease-in-out infinite;
+  opacity:0;
+}
+@keyframes cardFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-14px);}
+}
+.pm-label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(42,39,35,.5);margin-bottom:16px;
+}
+.pm-body{
+  font-size:12.5px;font-weight:300;line-height:1.75;
+  color:rgba(42,39,35,.72);margin-bottom:22px;
+}
+.pm-cta{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text-dark);background:none;border:none;
+  border-bottom:1px solid rgba(42,39,35,.3);padding-bottom:3px;
+  cursor:pointer;
+}
+
+/* Voice hint */
+.voice-hint{padding:4px 0 0 4px;max-width:340px;opacity:0;}
+.vh-label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(229,224,216,.2);margin-bottom:14px;
+}
+.vh-text{
+  font-size:13px;font-weight:300;line-height:1.8;
+  color:rgba(229,224,216,.4);
+}
+
+/* ═══════════════════════════════════════
+   SHEET / CARD SYSTEM (portfolio container)
+═══════════════════════════════════════ */
+.sheet-container{
+  padding:120px 5vw;
+  display:flex;flex-direction:column;gap:0;
+  position:relative;
+  /* above canvas (z-index:1) */
+  z-index:2;
+}
+
+.sheet{
+  background:var(--bone);color:var(--text-dark);
+  width:100%;max-width:1200px;margin:0 auto;
+  position:relative;
+  box-shadow:10px 10px 60px rgba(0,0,0,.28);
+  overflow:hidden;
+  opacity:0;transform:translateY(40px);
+}
+
+/* ── PORTFOLIO SHEET ── */
+.port-header{
+  padding:52px 60px 36px;
+  display:flex;justify-content:space-between;align-items:flex-start;
+}
+.port-lbl{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(42,39,35,.35);
+}
+.cert-badge{
+  font-family:'JetBrains Mono',monospace;font-size:8px;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(42,39,35,.28);text-align:right;line-height:1.9;
+  border:1px solid rgba(42,39,35,.12);padding:8px 12px;
+}
+.port-sheet-title{
+  font-family:'Bodoni Moda',serif;
+  font-size:clamp(42px,5.5vw,80px);
+  font-weight:300;font-style:italic;
+  color:rgba(42,39,35,.88);line-height:1.0;
+  padding:0 60px 44px;
+}
+.overflow-hidden{overflow:hidden;}
+
+/* Grid rows inside the sheet */
+.port-grid{display:flex;flex-direction:column;gap:3px;}
+.port-row{display:grid;gap:3px;}
+.pr1{grid-template-columns:36.5% 1fr;}
+.pr2{grid-template-columns:36.5% 1fr;}
+
+.pcard{
+  position:relative;overflow:hidden;cursor:pointer;
+  background:#1a1816;
+}
+.pcard img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:grayscale(100%);
+  transform:scale(1.08);
+  transition:transform .8s var(--ease),filter .5s ease;
+}
+.pcard:hover img{transform:scale(1.14);filter:grayscale(15%);}
+.ph520{height:520px;}
+.ph460{height:460px;}
+
+.pcard-empty{background:var(--bone);}
+.pcard-empty img{display:none;}
+
+.pinfo{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:20px 24px 24px;
+  background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 100%);
+}
+.pcard-empty .pinfo{background:none;}
+.ploc{
+  font-family:'JetBrains Mono',monospace;font-size:8.5px;
+  font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin-bottom:8px;
+}
+.pcard-empty .ploc{color:rgba(42,39,35,.38)!important;}
+.pname{
+  font-family:'Bodoni Moda',serif;font-size:21px;
+  font-weight:300;color:var(--white);
+}
+.pcard-empty .pname{color:rgba(42,39,35,.62)!important;}
+
+/* ═══════════════════════════════════════
+   02 CAPABILITIES SHEET
+═══════════════════════════════════════ */
+.cap-sheet{
+  background:#161412;color:var(--text-light);
+  margin-top:200px;/* dark spacer between sheets */
+}
+.cap-header{padding:60px 60px 0;}
+.cap-lbl{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(229,224,216,.22);margin-bottom:36px;
+}
+.cap-title{
+  font-family:'Bodoni Moda',serif;
+  font-size:clamp(42px,5vw,74px);
+  font-weight:300;font-style:italic;
+  color:var(--white);line-height:1.0;margin-bottom:64px;
+  overflow:hidden;
+}
+.cap-title-inner{display:block;}
+.cap-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0 60px;padding:0 60px 72px;
+}
+.cap-group-title{
+  font-family:'Bodoni Moda',serif;font-size:22px;
+  font-weight:300;color:var(--white);margin-bottom:24px;
+}
+.cap-list{list-style:none;}
+.cap-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 0;border-bottom:1px solid rgba(255,255,255,.055);
+}
+.cap-item:first-child{border-top:1px solid rgba(255,255,255,.055);}
+.cap-name{
+  font-size:13px;font-weight:300;color:rgba(229,224,216,.7);
+}
+.cap-code{
+  font-family:'JetBrains Mono',monospace;font-size:8px;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(229,224,216,.18);
+}
+
+/* ═══════════════════════════════════════
+   03 RESEARCH SHEET
+═══════════════════════════════════════ */
+.res-sheet{
+  background:var(--bone);color:var(--text-dark);
+  margin-top:200px;
+  display:grid;grid-template-columns:1fr 1fr;overflow:hidden;
+}
+.res-left{padding:72px 60px;}
+.res-lbl{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(42,39,35,.32);margin-bottom:36px;
+}
+.res-title{
+  font-family:'Bodoni Moda',serif;
+  font-size:clamp(38px,4.5vw,64px);
+  font-weight:300;font-style:italic;
+  color:rgba(42,39,35,.9);line-height:1.05;margin-bottom:24px;
+  overflow:hidden;
+}
+.res-title-inner{display:block;}
+.res-desc{
+  font-size:13px;font-weight:300;line-height:1.9;
+  color:rgba(42,39,35,.58);max-width:380px;margin-bottom:38px;
+}
+.res-btn{
+  display:inline-block;font-family:'JetBrains Mono',monospace;
+  font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text-dark);border:1.5px solid rgba(42,39,35,.4);
+  padding:16px 32px;text-decoration:none;
+  transition:background .3s,color .3s;
+}
+.res-btn:hover{background:var(--text-dark);color:var(--white);}
+.res-right{background:var(--bg);position:relative;overflow:hidden;min-height:420px;}
+#particle-canvas{width:100%;height:100%;display:block;}
+
+/* ═══════════════════════════════════════
+   04 INITIATE SHEET
+═══════════════════════════════════════ */
+.init-sheet{
+  background:var(--accent);
+  margin-top:200px;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:48px;padding:72px 60px 92px;
+  overflow:visible;
+}
+.init-lbl{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.4);margin-bottom:36px;
+}
+.init-title{
+  font-family:'Bodoni Moda',serif;
+  font-size:clamp(46px,5.5vw,78px);
+  font-weight:300;font-style:italic;
+  color:var(--white);line-height:.96;margin-bottom:28px;
+  overflow:hidden;
+}
+.init-title-inner{display:block;}
+.init-desc{
+  font-size:13px;font-weight:300;line-height:1.9;
+  color:rgba(255,255,255,.72);max-width:360px;
+}
+
+/* Form */
+.cform{padding-top:8px;}
+.ff{
+  border-bottom:1px solid rgba(255,255,255,.2);
+  padding:16px 0 8px;display:flex;flex-direction:column;
+}
+.ff label{
+  font-family:'JetBrains Mono',monospace;font-size:8px;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);margin-bottom:5px;
+}
+.ff input,.ff select,.ff textarea{
+  background:transparent;border:none;outline:none;
+  font-family:'Inter',sans-serif;font-size:13px;font-weight:300;
+  color:var(--white);padding:3px 0 0;width:100%;
+  -webkit-appearance:none;appearance:none;
+}
+.ff select{
+  cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(255,255,255,.4)' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 0 center;
+}
+.ff select option{background:#7B3A09;color:#fff;}
+.ff textarea{resize:none;min-height:56px;}
+.ff input::placeholder,.ff textarea::placeholder{color:rgba(255,255,255,.2);}
+.sbtn{
+  font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:400;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);background:var(--white);border:none;
+  padding:19px 48px;cursor:pointer;margin-top:34px;
+  transition:opacity .25s;
+}
+.sbtn:hover{opacity:.88;}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{
+  padding:0 5vw 60px;
+  position:relative;
+  /* above canvas (z-index:1) */
+  z-index:2;
+}
+/* Dark spacer above footer — mesh2 shows through here via fixed canvas */
+.footer-top-space{
+  height:260px;
+  /* intentionally empty and transparent — mesh2 visible through this gap */
+}
+.footer-rule{
+  border:none;border-top:1px solid rgba(255,255,255,.05);
+  margin:0 auto 52px;max-width:1200px;
+}
+.footer-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:32px;
+}
+.flogo{
+  font-family:'Bodoni Moda',serif;font-size:22px;
+  letter-spacing:-.01em;color:var(--white);
+  display:block;margin-bottom:20px;
+}
+.fhq-label{
+  font-family:'JetBrains Mono',monospace;font-size:8px;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.2);margin-bottom:10px;
+}
+.faddr{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  font-weight:300;line-height:2.0;letter-spacing:.08em;
+  text-transform:uppercase;color:rgba(255,255,255,.25);
+  font-style:normal;
+}
+.fcol-label{
+  font-family:'JetBrains Mono',monospace;font-size:8px;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);display:block;margin-bottom:16px;
+}
+.flist{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.flist li{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.26);cursor:pointer;
+  transition:color .25s;
+}
+.flist li:hover{color:rgba(255,255,255,.65);}
+.frights{text-align:right;}
+.fcopy,.fcraft{
+  font-family:'JetBrains Mono',monospace;font-size:8px;
+  letter-spacing:.15em;text-transform:uppercase;
+}
+.fcopy{color:rgba(255,255,255,.24);margin-bottom:6px;}
+.fcraft{color:rgba(255,255,255,.12);}
+
+/* SCROLL ANIMATIONS */
+.reveal{
+  opacity:0;transform:translateY(36px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease);
+}
+.reveal.show{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  nav{padding:24px;}
+  #hero{padding:0 6vw;}
+  .sheet-container{padding:80px 4vw;}
+  .pr1,.pr2{grid-template-columns:1fr;}
+  .ph520{height:320px;}
+  .ph460{height:280px;}
+  .cap-grid,.res-sheet,.init-sheet{grid-template-columns:1fr;}
+  .cap-sheet .cap-grid,.cap-header,.port-header,.port-sheet-title{padding-left:28px;padding-right:28px;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- THREE.JS CANVAS — locked behind content -->
+<canvas id="hero-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="logo">S—ARCH</a>
+  <div class="nav-links">
+    <a href="#portfolio" id="nw">WORK</a>
+    <a href="#capabilities" id="np">PRACTICE</a>
+    <a href="#capabilities" id="ns">STUDIO</a>
+    <a href="#research" id="ni">INNOVATION</a>
+    <a href="#initiate" id="nq">INQUIRY</a>
+  </div>
+</nav>
+
+<!-- LANG -->
+<div class="lang-switch">
+  <span class="active" onclick="setLang(this)">EN</span>
+  <span onclick="setLang(this)">AR</span>
+  <span onclick="setLang(this)">FR</span>
+</div>
+
+<!-- BADGE -->
+<div class="variant-badge">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="vbt"><span>Designed in</span><strong>variant</strong></div>
+</div>
+
+<!-- ══════════════════════
+     01 HERO
+══════════════════════ -->
+<section id="hero">
+  <div class="hero-title">
+    <div class="hero-eyebrow" id="eyebrow">EST. 1994 | ALGIERS — LONDON — DUBAI</div>
+    <h1 id="htitle">Global Vision.<br/><em>Algerian Soul.</em></h1>
+    <div class="hero-sub">
+      <div class="project-matcher" id="pmatch">
+        <div class="pm-label">Project Personalizer</div>
+        <p class="pm-body">AI-driven portfolio matching based on your sector and sustainability goals.</p>
+        <button class="pm-cta">BEGIN DISCOVERY —</button>
+      </div>
+      <div class="voice-hint" id="vhint">
+        <div class="vh-label">Voice Prompt Hint</div>
+        <p class="vh-text">"Show me net-zero hospitality projects in Mediterranean climates."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════
+     SHEETS
+══════════════════════ -->
+<div class="sheet-container">
+
+  <!-- 01 // PORTFOLIO -->
+  <div class="sheet" id="portfolio">
+    <div class="port-header">
+      <div class="port-lbl mono">01 // PORTFOLIO</div>
+      <div class="cert-badge mono">CERTIFIED<br/>SUSTAINABLE<br/>2026</div>
+    </div>
+    <div class="overflow-hidden">
+      <div class="port-sheet-title serif">Selected Works</div>
+    </div>
+    <div class="port-grid">
+      <!-- Row 1 -->
+      <div class="port-row pr1">
+        <div class="pcard ph520">
+          <img src="zenith-tower.png" alt="Zénith Tower" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80&fit=crop'"/>
+          <div class="pinfo">
+            <div class="ploc">ORAN, ALGERIA</div>
+            <div class="pname serif">Zénith Tower</div>
+          </div>
+        </div>
+        <div class="pcard ph520">
+          <img src="alnoor-center.png" alt="Al-Noor Cultural Center" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=900&q=80&fit=crop'"/>
+          <div class="pinfo">
+            <div class="ploc">DOHA, QATAR</div>
+            <div class="pname serif">Al-Noor Cultural Center</div>
+          </div>
+        </div>
+      </div>
+      <!-- Row 2 -->
+      <div class="port-row pr2">
+        <div class="pcard ph460">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80&fit=crop&crop=center" alt="Tech-Hub HQ" loading="lazy"/>
+          <div class="pinfo">
+            <div class="ploc">LONDON, UK</div>
+            <div class="pname serif">Tech-Hub HQ</div>
+          </div>
+        </div>
+        <div class="pcard ph460 pcard-empty">
+          <div class="pinfo">
+            <div class="ploc">ALGIERS, DZ</div>
+            <div class="pname serif">El-Chifa Medical Complex</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 // CAPABILITIES -->
+  <div class="sheet cap-sheet" id="capabilities">
+    <div class="cap-header">
+      <div class="cap-lbl">02 // CAPABILITIES</div>
+      <div class="overflow-hidden">
+        <div class="cap-title"><span class="cap-title-inner serif"><em>Integrated Excellence</em></span></div>
+      </div>
+    </div>
+    <div class="cap-grid">
+      <div>
+        <div class="cap-group-title serif">Architecture &amp; Design</div>
+        <ul class="cap-list">
+          <li class="cap-item"><span class="cap-name">Conceptual Design</span><span class="cap-code">ARCH-01</span></li>
+          <li class="cap-item"><span class="cap-name">High-rise Specialist</span><span class="cap-code">ARCH-02</span></li>
+          <li class="cap-item"><span class="cap-name">Cultural &amp; Civic</span><span class="cap-code">ARCH-03</span></li>
+          <li class="cap-item"><span class="cap-name">Net-Zero Strategy</span><span class="cap-code">ARCH-04</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="cap-group-title serif">Engineering &amp; Tech</div>
+        <ul class="cap-list">
+          <li class="cap-item"><span class="cap-name">Parametric Modeling</span><span class="cap-code">ENG-01</span></li>
+          <li class="cap-item"><span class="cap-name">MEP &amp; Lighting</span><span class="cap-code">ENG-02</span></li>
+          <li class="cap-item"><span class="cap-name">Generative AI Design</span><span class="cap-code">ENG-03</span></li>
+          <li class="cap-item"><span class="cap-name">BIM / VR / AR</span><span class="cap-code">ENG-04</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 // RESEARCH -->
+  <div class="sheet res-sheet" id="research">
+    <div class="res-left">
+      <div class="res-lbl">03 // RESEARCH</div>
+      <div class="overflow-hidden">
+        <div class="res-title"><span class="res-title-inner serif"><em>Materials R&amp;D</em></span></div>
+      </div>
+      <p class="res-desc">Our Algiers lab focuses on the intersection of vernacular earth-building techniques and robotic additive manufacturing.</p>
+      <a href="#" class="res-btn mono">EXPLORE LAB</a>
+    </div>
+    <div class="res-right">
+      <canvas id="particle-canvas"></canvas>
+    </div>
+  </div>
+
+  <!-- 04 // INITIATE -->
+  <div class="sheet init-sheet" id="initiate">
+    <div class="init-left">
+      <div class="init-lbl">04 // INITIATE</div>
+      <div class="overflow-hidden">
+        <div class="init-title"><span class="init-title-inner serif"><em>Start a<br/>Dialogue.</em></span></div>
+      </div>
+      <p class="init-desc">Connect with our global offices to discuss your vision. Our AI estimator provides a baseline timeline and carbon footprint projection within 24 hours.</p>
+    </div>
+    <form class="cform" onsubmit="return false">
+      <div class="ff"><label for="fn">FULL NAME</label><input type="text" id="fn" autocomplete="off"/></div>
+      <div class="ff"><label for="fe">EMAIL ADDRESS</label><input type="email" id="fe" autocomplete="off"/></div>
+      <div class="ff">
+        <label for="ft">PROJECT TYPE</label>
+        <select id="ft">
+          <option disabled selected value=""></option>
+          <option>Residential</option>
+          <option>Commercial</option>
+          <option>Cultural &amp; Civic</option>
+          <option>Hospitality</option>
+          <option>Masterplanning</option>
+          <option>Research &amp; Innovation</option>
+        </select>
+      </div>
+      <div class="ff"><label for="fo">BRIEF PROJECT OVERVIEW</label><textarea id="fo" rows="3"></textarea></div>
+      <button class="sbtn" type="submit">SUBMIT INQUIRY</button>
+    </form>
+  </div>
+
+</div><!-- /sheet-container -->
+
+<!-- FOOTER -->
+<footer>
+  <!-- Dark spacer: mesh2 from fixed canvas is visible here -->
+  <div class="footer-top-space"></div>
+  <hr class="footer-rule"/>
+  <div class="footer-grid">
+    <div>
+      <span class="flogo">S—ARCH</span>
+      <div class="fhq-label">Global Headquarters</div>
+      <address class="faddr">12 Rue Didouche Mourad<br/>Algiers, Algeria</address>
+    </div>
+    <div>
+      <span class="fcol-label">OFFICES</span>
+      <ul class="flist">
+        <li>LONDON, UK</li><li>DUBAI, UAE</li>
+        <li>NEW YORK, USA</li><li>PARIS, FR</li>
+      </ul>
+    </div>
+    <div>
+      <span class="fcol-label">DIGITAL</span>
+      <ul class="flist">
+        <li>INSTAGRAM</li><li>LINKEDIN</li>
+        <li>ARCHDAILY</li><li>BEHANCE</li>
+      </ul>
+    </div>
+    <div class="frights">
+      <p class="fcopy">© 2026 S-ARCH STUDIO</p>
+      <p class="fcraft">CRAFTED BY DIGITAL ARTISANS</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════
+//  THREE.JS — Two Wireframe Shapes
+//  mesh1 → hero (right, mouse-follow, fixed viewport)
+//  mesh2 → footer / dark gaps (center-bottom, independent rotation)
+// ═══════════════════════════════════════
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  // Camera: positioned so scene units map well to viewport
+  const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 0, 6);
+
+  // ── MESH 1: Hero icosahedron (right side, follows mouse) ──
+  // IcosahedronGeometry(radius, detail=1) → 80 triangles, angular like original
+  const geo1 = new THREE.IcosahedronGeometry(1.55, 1);
+  const mat1 = new THREE.MeshBasicMaterial({
+    color: 0xb8afa4,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.20
+  });
+  const mesh1 = new THREE.Mesh(geo1, mat1);
+  // Start right-center — camera at z=6, FOV=50: viewport ≈ ±3.2 horiz at z=0
+  mesh1.position.set(2.4, 0.0, 0);
+  scene.add(mesh1);
+
+  // ── MESH 2: Footer / inter-section wireframe (centered, bottom half) ──
+  const geo2 = new THREE.IcosahedronGeometry(1.9, 1);
+  const mat2 = new THREE.MeshBasicMaterial({
+    color: 0xb8afa4,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.08
+  });
+  const mesh2 = new THREE.Mesh(geo2, mat2);
+  // Center of screen, slightly below mid — visible in dark footer zone
+  mesh2.position.set(0, -1.1, 0);
+  scene.add(mesh2);
+
+  // ── Smooth mouse tracking with lerp ──
+  let targetX = 0, targetY = 0;
+  let curX = 0, curY = 0;
+  document.addEventListener('mousemove', e => {
+    targetX = (e.clientX / window.innerWidth  - 0.5) * 1.2;
+    targetY = (e.clientY / window.innerHeight - 0.5) * 0.8;
+  });
+
+  window.addEventListener('resize', () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+
+    // Lerp mouse position (0.04 → smooth, lag behind cursor)
+    curX += (targetX - curX) * 0.04;
+    curY += (targetY - curY) * 0.04;
+
+    // Mesh1: slow self-rotation + mouse parallax offset
+    mesh1.rotation.x += 0.0025;
+    mesh1.rotation.y += 0.004;
+    mesh1.position.x = 2.4 + curX * 0.5;
+    mesh1.position.y = 0.0 - curY * 0.4;
+
+    // Mesh2: independent rotation, opposite axis — gives visual variety
+    mesh2.rotation.x -= 0.002;
+    mesh2.rotation.y += 0.003;
+    mesh2.rotation.z += 0.001;
+    // Subtle mouse nudge for footer mesh too
+    mesh2.position.x = 0 + curX * 0.2;
+    mesh2.position.y = -1.1 - curY * 0.15;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+
+// ═══════════════════════════════════════
+//  GSAP SCROLL ANIMATIONS
+// ═══════════════════════════════════════
+gsap.registerPlugin(ScrollTrigger);
+
+// Hero elements enter
+gsap.to('#eyebrow', { opacity:1, y:0, duration:1, delay:.3, ease:'power3.out' });
+gsap.to('#htitle',  { opacity:1, y:0, duration:1.1, delay:.5, ease:'power3.out' });
+gsap.to('#pmatch',  { opacity:1, duration:1.2, delay:.8, ease:'power2.out' });
+gsap.to('#vhint',   { opacity:1, duration:1, delay:1.0, ease:'power2.out' });
+
+// Sheets scroll in
+gsap.utils.toArray('.sheet').forEach((el, i) => {
+  gsap.to(el, {
+    opacity: 1,
+    y: 0,
+    duration: 1.1,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: el,
+      start: 'top 85%',
+      toggleActions: 'play none none none'
+    }
+  });
+});
+
+// Cap title reveal
+gsap.fromTo('.cap-title-inner', { y: '100%' }, {
+  y: '0%', duration: 1.2, ease: 'power3.out',
+  scrollTrigger: { trigger: '.cap-title', start: 'top 80%' }
+});
+
+// Res title reveal
+gsap.fromTo('.res-title-inner', { y: '100%' }, {
+  y: '0%', duration: 1.1, ease: 'power3.out',
+  scrollTrigger: { trigger: '.res-title', start: 'top 80%' }
+});
+
+// Init title reveal
+gsap.fromTo('.init-title-inner', { y: '100%' }, {
+  y: '0%', duration: 1.1, ease: 'power3.out',
+  scrollTrigger: { trigger: '.init-title', start: 'top 80%' }
+});
+
+// Cap list items stagger
+gsap.fromTo('.cap-item', { opacity:0, y:16 }, {
+  opacity: 1, y: 0,
+  duration: .7, stagger: .06, ease: 'power2.out',
+  scrollTrigger: { trigger: '.cap-list', start: 'top 80%' }
+});
+
+// ═══════════════════════════════════════
+//  PARALLAX on portfolio images
+// ═══════════════════════════════════════
+document.querySelectorAll('.pcard img').forEach(img => {
+  ScrollTrigger.create({
+    trigger: img.closest('.pcard'),
+    start: 'top bottom',
+    end: 'bottom top',
+    onUpdate: self => {
+      const shift = (self.progress - .5) * 70;
+      gsap.set(img, { y: shift, overwrite: 'auto' });
+    }
+  });
+});
+
+// ═══════════════════════════════════════
+//  PARTICLE CANVAS — Research section
+// ═══════════════════════════════════════
+(function() {
+  const c = document.getElementById('particle-canvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  let W, H, pts;
+
+  function init() {
+    const p = c.parentElement;
+    W = c.width = p.offsetWidth;
+    H = c.height = p.offsetHeight || 420;
+    pts = Array.from({ length: 280 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      s: Math.random() * 2.2 + .5,
+      o: Math.random() * .5 + .18,
+      vx: (Math.random() - .5) * .08,
+      vy: (Math.random() - .5) * .08,
+    }));
+  }
+  init();
+  new ResizeObserver(init).observe(c.parentElement);
+
+  function frame() {
+    ctx.fillStyle = '#0A0806';
+    ctx.fillRect(0, 0, W, H);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.fillStyle = `rgba(178,75,20,${p.o})`;
+      ctx.fillRect(p.x - p.s/2, p.y - p.s/2, p.s, p.s);
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+// ═══════════════════════════════════════
+//  NAV active on scroll
+// ═══════════════════════════════════════
+const sections = [...document.querySelectorAll('section[id], div[id].sheet')];
+const navMap = { portfolio:'nw', capabilities:'np', research:'ni', initiate:'nq' };
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) cur = s.id; });
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  if (navMap[cur]) document.getElementById(navMap[cur])?.classList.add('active');
+}, { passive: true });
+
+// ═══════════════════════════════════════
+//  LANG switch
+// ═══════════════════════════════════════
+function setLang(el) {
+  document.querySelectorAll('.lang-switch span').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>

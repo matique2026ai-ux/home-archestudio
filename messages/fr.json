@@ -1,0 +1,90 @@
+{
+  "nav": {
+    "work": "TRAVAUX",
+    "practice": "PRATIQUE",
+    "studio": "STUDIO",
+    "innovation": "INNOVATION",
+    "inquiry": "CONTACT",
+    "office": "AGENCE",
+    "services": "SERVICES",
+    "projects": "PROJETS",
+    "perspective": "PERSPECTIVE",
+    "contact": "CONTACT"
+  },
+  "hero": {
+    "tagline": "FONDÉ EN 1994 | ALGER — LONDRES — DUBAÏ",
+    "heading1": "Vision Mondiale.",
+    "heading2": "Âme Algérienne.",
+    "personalizer": "PERSONNALISEUR DE PROJET",
+    "personalizerDesc": "Correspondance de portfolio par IA basée sur votre secteur et vos objectifs de durabilité.",
+    "beginDiscovery": "COMMENCER LA DÉCOUVERTE →",
+    "voiceHint": "INDICE VOCAL",
+    "voiceExample": "\"Montrez-moi des projets hôteliers zéro émission en climat méditerranéen.\""
+  },
+  "sections": {
+    "portfolioTag": "01 // PORTFOLIO",
+    "selectedWorks": "Œuvres Choisies",
+    "certifiedSustainable": "CERTIFIÉ DURABLE 2026",
+    "practiceTag": "02 // PRATIQUE",
+    "integratedExcellence": "Excellence Intégrée",
+    "archDesign": "Architecture & Design",
+    "engTech": "Ingénierie & Technologie",
+    "innovationTag": "03 // INNOVATION",
+    "materialsRD": "R&D Matériaux",
+    "materialsDesc": "Notre laboratoire d'Alger se concentre sur l'intersection des techniques de construction vernaculaire en terre et la fabrication additive robotisée.",
+    "exploreLab": "EXPLORER LE LABO",
+    "inquiryTag": "04 // INITIER",
+    "startDialogue": "Initier un",
+    "dialogue": "Dialogue",
+    "inquiryDesc": "Parlez-nous de votre vision. Notre équipe vous répondra dans les 48 heures."
+  },
+  "services": {
+    "conceptualDesign": "Design Conceptuel",
+    "highRise": "Spécialiste Gratte-ciel",
+    "culturalCivic": "Culturel & Civique",
+    "netZero": "Stratégie Zéro Net",
+    "parametricModeling": "Modélisation Paramétrique",
+    "mepLighting": "MEP & Éclairage",
+    "generativeAI": "Design par IA Générative",
+    "bimVR": "Simulation BIM/VR/AR"
+  },
+  "contact": {
+    "fullName": "NOM COMPLET",
+    "email": "ADRESSE E-MAIL",
+    "projectBrief": "DESCRIPTION DU PROJET",
+    "submit": "INITIER LE DIALOGUE →",
+    "sending": "ENVOI EN COURS...",
+    "success": "Message envoyé avec succès. Nous vous répondrons dans les 48 heures.",
+    "error": "Une erreur s'est produite. Veuillez réessayer."
+  },
+  "footer": {
+    "london": "Londres",
+    "algiers": "Alger",
+    "doha": "Doha",
+    "oran": "Oran",
+    "londonAddr": "25 Canary Wharf, Londres E14",
+    "algiersAddr": "Hydra, Alger 16035",
+    "dohaAddr": "West Bay, Doha, Qatar",
+    "oranAddr": "Les Palmiers, Oran 31000",
+    "copyright": "© S—ARCH 2024",
+    "privacy": "Confidentialité",
+    "terms": "Conditions"
+  },
+  "admin": {
+    "dashboard": "Tableau de bord",
+    "projects": "Projets",
+    "inquiries": "Demandes",
+    "signOut": "Déconnexion",
+    "signIn": "Connexion",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "adminLogin": "Connexion Admin",
+    "addProject": "Ajouter un projet",
+    "editProject": "Modifier le projet",
+    "deleteProject": "Supprimer le projet",
+    "status": "Statut",
+    "new": "Nouveau",
+    "read": "Lu",
+    "replied": "Répondu"
+  }
+}

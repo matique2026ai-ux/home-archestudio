@@ -1,0 +1,90 @@
+{
+  "nav": {
+    "work": "WORK",
+    "practice": "PRACTICE",
+    "studio": "STUDIO",
+    "innovation": "INNOVATION",
+    "inquiry": "INQUIRY",
+    "office": "OFFICE",
+    "services": "SERVICES",
+    "projects": "PROJECTS",
+    "perspective": "PERSPECTIVE",
+    "contact": "CONTACT"
+  },
+  "hero": {
+    "tagline": "EST. 1994 | ALGIERS — LONDON — DUBAI",
+    "heading1": "Global Vision.",
+    "heading2": "Algerian Soul.",
+    "personalizer": "PROJECT PERSONALIZER",
+    "personalizerDesc": "AI-driven portfolio matching based on your sector and sustainability goals.",
+    "beginDiscovery": "BEGIN DISCOVERY →",
+    "voiceHint": "VOICE PROMPT HINT",
+    "voiceExample": "\"Show me net-zero hospitality projects in Mediterranean climates.\""
+  },
+  "sections": {
+    "portfolioTag": "01 // PORTFOLIO",
+    "selectedWorks": "Selected Works",
+    "certifiedSustainable": "CERTIFIED SUSTAINABLE 2026",
+    "practiceTag": "02 // PRACTICE",
+    "integratedExcellence": "Integrated Excellence",
+    "archDesign": "Architecture & Design",
+    "engTech": "Engineering & Tech",
+    "innovationTag": "03 // INNOVATION",
+    "materialsRD": "Materials R&D",
+    "materialsDesc": "Our Algiers lab focuses on the intersection of vernacular earth-building techniques and robotic additive manufacturing.",
+    "exploreLab": "EXPLORE LAB",
+    "inquiryTag": "04 // INITIATE",
+    "startDialogue": "Start a",
+    "dialogue": "Dialogue",
+    "inquiryDesc": "Tell us about your project vision. Our team will respond within 48 hours."
+  },
+  "services": {
+    "conceptualDesign": "Conceptual Design",
+    "highRise": "High-rise Specialist",
+    "culturalCivic": "Cultural & Civic",
+    "netZero": "Net-Zero Strategy",
+    "parametricModeling": "Parametric Modeling",
+    "mepLighting": "MEP & Lighting",
+    "generativeAI": "Generative AI Design",
+    "bimVR": "BIM/VR/AR Simulation"
+  },
+  "contact": {
+    "fullName": "FULL NAME",
+    "email": "EMAIL ADDRESS",
+    "projectBrief": "PROJECT BRIEF",
+    "submit": "INITIATE DIALOGUE →",
+    "sending": "SENDING...",
+    "success": "Message sent successfully. We'll be in touch within 48 hours.",
+    "error": "Something went wrong. Please try again."
+  },
+  "footer": {
+    "london": "London",
+    "algiers": "Algiers",
+    "doha": "Doha",
+    "oran": "Oran",
+    "londonAddr": "25 Canary Wharf, London E14",
+    "algiersAddr": "Hydra, Algiers 16035",
+    "dohaAddr": "West Bay, Doha, Qatar",
+    "oranAddr": "Les Palmiers, Oran 31000",
+    "copyright": "© S—ARCH 2024",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "projects": "Projects",
+    "inquiries": "Inquiries",
+    "signOut": "Sign Out",
+    "signIn": "Sign In",
+    "email": "Email",
+    "password": "Password",
+    "adminLogin": "Admin Login",
+    "addProject": "Add Project",
+    "editProject": "Edit Project",
+    "deleteProject": "Delete Project",
+    "status": "Status",
+    "new": "New",
+    "read": "Read",
+    "replied": "Replied"
+  }
+}
